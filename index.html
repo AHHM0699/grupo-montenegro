@@ -174,6 +174,28 @@
             0%, 100% { transform: scale(1); opacity: 1; }
             50% { transform: scale(1.1); opacity: 0.8; }
         }
+        /* Selector de Etiquetas: en la tienda o fuera (Tailscale) */
+        .selector-fondo {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.55);
+            display: none; align-items: center; justify-content: center;
+            z-index: 2000; padding: 20px;
+        }
+        .selector-fondo.visible { display: flex; }
+        .selector {
+            background: white; border-radius: 18px; padding: 22px 18px 16px;
+            width: 100%; max-width: 340px; text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.35);
+        }
+        .selector h3 { color: #1a365d; font-size: 1.1rem; margin-bottom: 14px; }
+        .selector a {
+            display: block; padding: 14px; margin-bottom: 10px; border-radius: 12px;
+            background: #1a365d; color: white; font-weight: 600; text-decoration: none;
+        }
+        .selector a small { display: block; font-weight: 400; opacity: 0.8; font-size: 0.75rem; margin-top: 2px; }
+        .selector a.fuera { background: #c9a227; color: #1a365d; }
+        .selector button {
+            background: none; border: none; color: #666; font-size: 0.9rem; padding: 8px; cursor: pointer;
+        }
     </style>
 </head>
 <body>
@@ -210,7 +232,7 @@
             <span>Programa Caja</span>
         </a>
 
-        <a href="http://192.168.1.240:8091" class="card" target="_blank" rel="noopener">
+        <a href="http://192.168.1.240:8091" class="card" target="_blank" rel="noopener" onclick="abrirSelectorEtiquetas(event)">
             <img src="images/logo-etiquetas.png" alt="Etiquetas">
             <span>Etiquetas</span>
         </a>
@@ -237,6 +259,20 @@
     </div>
 
     <!-- Boton de inicio -->
+    <div class="selector-fondo" id="selectorEtiquetas" onclick="if(event.target===this)cerrarSelectorEtiquetas()">
+        <div class="selector">
+            <h3>Etiquetas: ¿dónde estás?</h3>
+            <a href="http://192.168.1.240:8091" target="_blank" rel="noopener" onclick="cerrarSelectorEtiquetas()">En la tienda<small>Wifi de la tienda</small></a>
+            <a class="fuera" href="http://100.73.247.58:8091" target="_blank" rel="noopener" onclick="cerrarSelectorEtiquetas()">Fuera de la tienda<small>Necesita Tailscale encendido</small></a>
+            <button type="button" onclick="cerrarSelectorEtiquetas()">Cancelar</button>
+        </div>
+    </div>
+
+    <script>
+        function abrirSelectorEtiquetas(e) { e.preventDefault(); document.getElementById('selectorEtiquetas').classList.add('visible'); }
+        function cerrarSelectorEtiquetas() { document.getElementById('selectorEtiquetas').classList.remove('visible'); }
+    </script>
+
     <button class="home-button" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
         <img src="images/logo-holding.png" alt="Inicio">
     </button>
