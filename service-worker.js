@@ -1,4 +1,4 @@
-const CACHE_NAME = 'grupo-montenegro-v18';
+const CACHE_NAME = 'grupo-montenegro-v19';
 const urlsToCache = [
     './',
     './index.html',

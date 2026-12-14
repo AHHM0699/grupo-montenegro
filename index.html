@@ -232,7 +232,7 @@
             <span>Programa Caja</span>
         </a>
 
-        <a href="http://192.168.1.240:8091" class="card" target="_blank" rel="noopener" onclick="abrirSelectorEtiquetas(event)">
+        <a href="http://192.168.1.240:8091" class="card" target="_blank" rel="noopener" onclick="abrirSelector(event, 'Etiquetas', 8091, '')">
             <img src="images/logo-etiquetas.png" alt="Etiquetas">
             <span>Etiquetas</span>
         </a>
@@ -252,25 +252,33 @@
             <span>Separaciones</span>
         </a>
 
-        <a href="http://192.168.1.240:8095/admin" class="card" target="_blank" rel="noopener">
+        <a href="http://192.168.1.240:8095/admin" class="card" target="_blank" rel="noopener" onclick="abrirSelector(event, 'Asistencia', 8095, '/admin')">
             <img src="images/logo-asistencia.png?v=2" alt="Asistencia">
             <span>Asistencia</span>
         </a>
     </div>
 
     <!-- Boton de inicio -->
-    <div class="selector-fondo" id="selectorEtiquetas" onclick="if(event.target===this)cerrarSelectorEtiquetas()">
+    <div class="selector-fondo" id="selectorApp" onclick="if(event.target===this)cerrarSelector()">
         <div class="selector">
-            <h3>Etiquetas: ¿dónde estás?</h3>
-            <a href="http://192.168.1.240:8091" target="_blank" rel="noopener" onclick="cerrarSelectorEtiquetas()">En la tienda<small>Wifi de la tienda</small></a>
-            <a class="fuera" href="http://100.73.247.58:8091" target="_blank" rel="noopener" onclick="cerrarSelectorEtiquetas()">Fuera de la tienda<small>Necesita Tailscale encendido</small></a>
-            <button type="button" onclick="cerrarSelectorEtiquetas()">Cancelar</button>
+            <h3 id="selectorTitulo">¿Dónde estás?</h3>
+            <a id="selectorTienda" href="#" target="_blank" rel="noopener" onclick="cerrarSelector()">En la tienda<small>Wifi de la tienda</small></a>
+            <a id="selectorFuera" class="fuera" href="#" target="_blank" rel="noopener" onclick="cerrarSelector()">Fuera de la tienda<small>Necesita Tailscale encendido</small></a>
+            <button type="button" onclick="cerrarSelector()">Cancelar</button>
         </div>
     </div>
 
     <script>
-        function abrirSelectorEtiquetas(e) { e.preventDefault(); document.getElementById('selectorEtiquetas').classList.add('visible'); }
-        function cerrarSelectorEtiquetas() { document.getElementById('selectorEtiquetas').classList.remove('visible'); }
+        // Programas del Samsung de la tienda: wifi de la tienda o Tailscale (fuera)
+        var IP_TIENDA = '192.168.1.240', IP_TAILSCALE = '100.73.247.58';
+        function abrirSelector(e, nombre, puerto, ruta) {
+            e.preventDefault();
+            document.getElementById('selectorTitulo').textContent = nombre + ': ¿dónde estás?';
+            document.getElementById('selectorTienda').href = 'http://' + IP_TIENDA + ':' + puerto + ruta;
+            document.getElementById('selectorFuera').href = 'http://' + IP_TAILSCALE + ':' + puerto + ruta;
+            document.getElementById('selectorApp').classList.add('visible');
+        }
+        function cerrarSelector() { document.getElementById('selectorApp').classList.remove('visible'); }
     </script>
 
     <button class="home-button" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
